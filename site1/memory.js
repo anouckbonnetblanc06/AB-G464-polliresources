@@ -66,7 +66,7 @@ function addMemory(map) {
       return box;
     }
   });
-  const panelControl = new Panel({ position: MEMORY.position || "bottomright" }).addTo(map);
+  const panelControl = new Panel({ position: "bottomleft" }).addTo(map);
   const panel = panelControl.getContainer();
   const mapControlParent = panel.parentElement;
   const mobilePanelContainer = document.getElementById("memory-panel-container");
