@@ -182,8 +182,8 @@ a { color: var(--accent); }
   
   
 }
-@media(max-width:800px){
-  #memory-panel-container{
+@media(max-width: 800px) {
+  #memory-panel-container {
     width:100%;
     margin-top: 10px;
     box-sizing:border-box;
@@ -193,7 +193,6 @@ a { color: var(--accent); }
     width: 100%;
     max-width: none !important; /*make sure the max width is 800 px instead of 130 px as specified in the memory.js for larger screen*/
     box-sizing: border-box;
-    
   }
 }
 
