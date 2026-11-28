@@ -246,7 +246,7 @@ function setupArrondissementSearch(features) {
   
 
   // Run this code whenever the user types in or selects a search value.
-  input.addEventListener('input', function () {
+  input.addEventListener('input', function () { 
      featuresAwaitingMapClick = [];
      results.replaceChildren(); //clear the results when the user types in or selects a search value
 
