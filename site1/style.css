@@ -165,10 +165,29 @@ a { color: var(--accent); }
   cursor: pointer;
 }
 @media (max-width: 800px) {
-  .map-with-sidebar {
+  .map-column {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+  }
+
+  .map-with-sidebar {
+    display: contents;
+  }
+
+  .sidebar-column {
+    order: 1;
+  }
+
+  .search-toolbox {
+    order: 2;
+  }
+
+  #map {
+    order: 3;
+  }
+
+  #memory-panel-container {
+    order: 4;
   }
 
   .sidebar-column,
@@ -177,11 +196,7 @@ a { color: var(--accent); }
     width: 80%;
     max-width: none;
     box-sizing: border-box;
-    
   }
-  
-  
-  
 }
 @media(max-width: 800px) {
   #memory-panel-container {
