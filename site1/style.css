@@ -178,9 +178,12 @@ a { color: var(--accent); }
     max-width: none;
     box-sizing: border-box;
   }
+  
+}
+@media(max-width:800px){
   #memory-panel-container {
     margin-top: 10px;
-    max-width:fit-content
+    
   }
 }
 
