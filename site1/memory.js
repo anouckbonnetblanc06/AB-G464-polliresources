@@ -73,7 +73,7 @@ function addMemory(map) {
   const mobileBreakpoint = window.matchMedia("(max-width: 800px)");
 
   function positionMemoryPanel() {
-    if (!mapControlParent || !mobilePanelContainer) return;
+    if (!mapControlParent || !mobilePanelContainer) return; 
 
     if (mobileBreakpoint.matches) {
       mobilePanelContainer.appendChild(panel);
