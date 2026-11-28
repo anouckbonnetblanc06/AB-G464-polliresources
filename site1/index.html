@@ -60,17 +60,21 @@
             <summary>Map legend</summary>
             <div id="street-legend" class="legend"></div>
             <div id="resource-legend" class="legend"></div>
+            
           </aside>
+          
         </div>
+        
 
         <div id="map"></div> 
       </div>
+      <div id="memory-panel-container"></div>
       
     </div>
   </div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="app.js"></script>
   <script src="memory.js"></script> //here we add the memory.js file to the index.html file, so that we can use it in the app.js file
-  <script>addMemory (map);</script>
+  <script>addMemory (map);</script>//here we call the addMemory function from the memory.js file, and we pass the map variable as an argument, so that we can use it in the addMemory function
 </body>
 </html>
