@@ -20,9 +20,9 @@
 const MEMORY = {
   // What a reader can add. Colour plus words, never colour alone.
   categories: {
-    resources:    { label: "resources you can find here",       colour: "#d8c83a" },
-    newsuitablespace: { label: "here is a new suitable spots for pollinators",    colour: "#1c5b09" },
-    idea:    { label: "Idea or suggestion",    colour: "#1b9e77" }
+    resources:    { label: "resources you can find here",       colour: "#d88c3a" },
+    newsuitablespace: { label: "here is a new suitable spots for pollinators",    colour: "#e0bd24" },
+    idea:    { label: "Idea or suggestion",    colour: "#ee0a0a" }
   },
   maxNote: 80,                       // numbers of characters
   // Where points may go: south, north, west, east. null means anywhere.
@@ -66,7 +66,24 @@ function addMemory(map) {
       return box;
     }
   });
-  const panel = new Panel({ position: MEMORY.position || "topright" }).addTo(map).getContainer();
+  const panelControl = new Panel({ position: MEMORY.position || "bottomright" }).addTo(map);
+  const panel = panelControl.getContainer();
+  const mapControlParent = panel.parentElement;
+  const mobilePanelContainer = document.getElementById("memory-panel-container");
+  const mobileBreakpoint = window.matchMedia("(max-width: 800px)");
+
+  function positionMemoryPanel() {
+    if (!mapControlParent || !mobilePanelContainer) return;
+
+    if (mobileBreakpoint.matches) {
+      mobilePanelContainer.appendChild(panel);
+    } else {
+      mapControlParent.appendChild(panel);
+    }
+  }
+
+  positionMemoryPanel();
+  mobileBreakpoint.addEventListener("change", positionMemoryPanel);
   const $ = (k) => panel.querySelector('[data-m="' + k + '"]');
   for (const c of Object.values(MEMORY.categories)) {
     const li = document.createElement("li");
