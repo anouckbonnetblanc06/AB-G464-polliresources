@@ -179,9 +179,9 @@ a { color: var(--accent); }
     box-sizing: border-box;
   }
   #memory-panel-container {
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 }
 
