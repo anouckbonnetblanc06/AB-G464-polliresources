@@ -184,7 +184,8 @@ a { color: var(--accent); }
 }
 @media(max-width: 800px) {
   #memory-panel-container {
-    width:100%;
+    width:100vw;
+    margin-left:calc(50%-50vw);
     margin-top: 10px;
     box-sizing:border-box;
   }
