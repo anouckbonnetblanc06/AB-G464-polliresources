@@ -179,7 +179,9 @@ a { color: var(--accent); }
     box-sizing: border-box;
   }
   #memory-panel-container {
-    margin-top: 10px;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
   }
 }
 
