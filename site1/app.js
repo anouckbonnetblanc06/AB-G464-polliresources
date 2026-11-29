@@ -140,16 +140,52 @@ function setupArrondissementSearch(features) {
 
     const list = document.createElement('ul'); // Create a new unordered list to hold the results
 
-    nearest.forEach(function (item) { // For each of the three closest features, create a list item with its name, resources, and distance from the clicked point
+    nearest.forEach(function (item) {
       const properties = item.feature.properties;
       const entry = document.createElement('li');
       const name = properties.name || 'Unnamed site';
       const resource = properties.resources || 'Not specified';
+      const coordinates = item.feature.geometry.coordinates;
 
-      entry.textContent =
-        name + ' — ' + resource + ' (' + Math.round(item.distance) + ' m away)';
+      const nameButton = document.createElement('button');
+      nameButton.type = 'button';
+      nameButton.textContent = name;
 
-      list.appendChild(entry); // Add the list item (entry)  to the unordered list
+      nameButton.addEventListener('click', function () {
+        const latlng = [coordinates[1],coordinates[0]];
+
+        map.setView(latlng, 18);
+
+        status.textContent =
+          'Zoomed to ' + name + '. Click the marker to open its popup.';
+
+        const popupReminder = L.tooltip({
+          permanent: true,
+          direction: 'top',
+          opacity: 1
+        })
+          .setLatLng(latlng)
+          .setContent('Click this marker to open the popup');
+
+        popupReminder.addTo(map);
+
+      // Remove the reminder after 5 seconds.
+        setTimeout(function () {
+          map.removeLayer(popupReminder);
+        }, 5000);
+      });
+
+      
+
+
+      entry.appendChild(nameButton);
+      entry.appendChild(
+        document.createTextNode(
+          ' — ' + resource + ' (' + Math.round(item.distance) + ' m away)'
+        )
+      );
+
+      list.appendChild(entry);
     });
 
     results.appendChild(list); // Add the unordered list to the results area 
@@ -299,7 +335,7 @@ const matches = features.filter(function (feature) {
   });
 }
 
-fetch('../data/polisourcesUD.geojson')
+fetch('../data/polisourcesUD.geojson') //must be replaced
   .then(function (response) {
     if (!response.ok) { throw new Error('HTTP ' + response.status + ' loading polisourcesUD.geojson'); }
     return response.json();
