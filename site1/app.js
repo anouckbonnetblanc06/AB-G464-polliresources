@@ -309,9 +309,9 @@ fetch('../data/polisourcesUD.geojson')
     const shown = { type: 'FeatureCollection', features: data.features.slice(0, LIMIT) };
 
     L.geoJSON(shown, {
-      // PART 7: a small circle instead of the default pin.
+      // define symbols used for the legend.
       pointToLayer: function (feature, latlng) { // I changed this
-        const type = (feature.properties.resources || '').trim().toLowerCase();
+        const type = (feature.properties.resources || '').trim().toLowerCase(); //some of the resources are not spelled exactly the same
         const marker = resourceTypes[type] || resourceTypes.other;
 
         return L.marker(latlng, {
