@@ -335,7 +335,7 @@ const matches = features.filter(function (feature) {
   });
 }
 
-fetch('../data/polisourcesUD.geojson') //must be replaced
+fetch('../data/polisources.geojson') //must be replaced
   .then(function (response) {
     if (!response.ok) { throw new Error('HTTP ' + response.status + ' loading polisourcesUD.geojson'); }
     return response.json();
