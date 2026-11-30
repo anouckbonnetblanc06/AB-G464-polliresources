@@ -7,8 +7,7 @@
 ## Datasets retrieved from:
  https://donnees.montreal.ca/dataset/ were used in this project. 
  The map shows places such as libraries and community gardens recorded in:
-  -["lieu culturel et municipaux](https://donnees.montreal.ca/dataset/lieux-culturels) (lastly accessed: 14/10/26)
-  https://donnees.montreal.ca/dataset/jardins-communautaires (lastly accessed :14/10/26)
+  -["lieu culturel et municipaux](https://donnees.montreal.ca/dataset/lieux-culturels) (lastly accessed: 14/10/26) and https://donnees.montreal.ca/dataset/jardins-communautaires (lastly accessed :14/10/26)
 * creative license: 
 -Creative Commons Attribution 4.0 International (jardins communautaires)
 -Licence Creative Commons 4.0 ( lieux culturels et municipaux)
@@ -25,10 +24,9 @@ https://donnees.montreal.ca/dataset/limites-administratives-agglomeration/resour
 
 ## Datasets were edited in excel and in the Newpoll jupyter's notebook in python. Their names differ from the original ones
 
-# edits  made to ["lieux culturels et municipaux"] (renamed: lieuxculturels.csv):
+# edits  made to ["lieux culturels et municipaux"](https://donnees.montreal.ca/dataset/lieux-culturels) (renamed: lieuxculturels.csv):
 *remove_accents.py:
 - the function was used to remove accents from the csv file and to rewrite it as lieuxculturels_no_accents
-
 *In the notebook Newpoll: 
 - lieuxculturels was filtered by its "Noms du reseau" column. Records registered as "Bibliotheque" (library) were retained and wrote to an new csv file Bibliotheque.csv
 
@@ -38,6 +36,11 @@ https://donnees.montreal.ca/dataset/limites-administratives-agglomeration/resour
 -  columns kept: Arrondissemnt (arrondissement), Nom du lieu culturel municipal (name), Adresse (adresse), Code postal (code.postal), Telephone general (telephone.general), Site Internet (site.internet), Longitude (lon), Latitude (lat)
 - columns added: resources, dispo, document.requis
 - records added (7 in total): Bibliotheque Rejean Ducharme, Bibliotheque Serge Bouchard, Eco quartier de Rosemont La Petite Patrie, Eco quartier de Saint Laurent (Vercite),Maison de l'environnment,Eco quartier de Sainte Marie and Eco quartier de Saint Jacques et Peter Mcgill
+
+## edits made to ["jardins communautaires"](https://donnees.montreal.ca/dataset/jardins-communautaires) (renamed:ComGar)
+*In the notebook Newpoll: 
+-columns dropped: date_de_creation, date_de_modification, id, Shape_Area
+columns added: code.postal, site.internet, document.requis, dispo, resources
 
 
 
@@ -71,7 +74,8 @@ block of codes used:
 |3.constant match | for each arrondiisement name, tell the user if locations were found or not, sorted the locations in the selected arrondissment by type of resources, and prints no location were found if no resource swere found for the selected arrondissement. Also, it counts the total  number of locations with resources and report it above the list |app.js (l.212-269)| Ai help with coding lines|
 |search-toolbox,.search-toolbox input, searchtoolbox  |code to design and edits the search-toolbox characteristics (I set the parameters: width, padding, font-size etc. after adding the code) | style.css (l.114-138)| Ai help with coding lines|
 |4.map.on and layer.on| When clicking on a map, the clicked location is selected as "event" (l.376) Three parameters (const params) to be added to the URL (l.388 and l.322) when looking for datas for a specific locations are defined (lattitude and longitude specifies the coordinates of the location for which we are looking for datas, current specifies which type of datas are to be retrieved). const popup  or const popupContent (layer.on) defines where the datas are to be added in the popup. layer.setPopupContent or setContent (map.on) add information ("current") to the popup. fetch asks datas from the website API and check if the datas are not available are not, then if available add the data to where the datas should be added. Finally, if not available a message saying the datas could not be loaded will be printed on popup and an error will appear in the console|app.js (l.325-350 and l.376-405)| Ai help with coding lines. I set the parameters.|
-|4.map.on (featuresAwaitingMapClick(edit of setupArrondissementSearch before the normalize function)) | a vector that would contain the list of the three nearest points is created (l.118). If there is no features are found, it would return nothing (l.122, l.250-251). the function asks for the coordinates of the feature and define its location, then compute its distance from where the map was clicked(l.125-137). Filters all the distances by ascending order (l.134-136). And return only the three features with the smallest distance from where the map is clicked. If one point on the map  was already clicked, the previous results will be cleared (results.replaceChildren()). For each of the futures a list will be created with their names, their resource type and their distance relaive to the point clicked on the map. When a borough is selected is selected it will first ask the user to click a point on the map before printing the three nearest locations from that point.|app.js 118-159| 
+|4.map.on (featuresAwaitingMapClick(edit of setupArrondissementSearch before the normalize function)) | a vector that would contain the list of the three nearest points is created (l.118). If there is no features are found, it would return nothing (l.122, l.250-251). the function asks for the coordinates of the feature and define its location, then compute its distance from where the map was clicked(l.125-137). Filters all the distances by ascending order (l.134-136). And return only the three features with the smallest distance from where the map is clicked. If one point on the map  was already clicked, the previous results will be cleared (results.replaceChildren()). For each of the futures a list will be created with their names, their resource type and their distance relaive to the point clicked on the map. When a borough is selected is selected it will first ask the user to click a point on the map before printing the three nearest locations from that point (141-159).|app.js 118-159|
+|4.edited nearest three neighbours (l.141-159)| In addition to the name, resource type and distance to the point clicked on the map, coordinates from the item are retrieved (l.148). The name of the locations printed in the list becomes button (it allows the user to click on them) (l.150-152). The map zoom to that location when the user click on its name (button) (l.154-156). 
 |5.positionMemoryPanel|make sure that when the screen is narrower than 800 px (a phone screen) the Add feature panel from memory.js the panel (memory-panel-container) declared in index.html is used rather than the one defined in memory.js|memory.js (l.69-83)| 
 |6.function that takes as input districtData|It defines the selected data (selectedDistrictLayer), makes sure it is cleared in the beginning or the variable is empty (l.204-211). Normalize the name of the borough entered in the searh-toolbox, assign it a district (l.213-218) and zoom the borough extent  (l. 234-237) after tracing boundary around the borough (l.222-231).| app.js (l.204-231)|
 
