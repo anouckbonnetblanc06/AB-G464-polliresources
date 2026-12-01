@@ -14,6 +14,16 @@ body {
 header {
   text-align: left;
 }
+@media (max-width:-webkit-device-pixel-ratio){ /*make sure the text is aligned to the left on  phone screen*/
+  header{
+    text-align:left
+  }
+  .story{
+    text-align:left
+
+  }
+}
+
 .story{
   text-align: left;
   
