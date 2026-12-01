@@ -179,9 +179,14 @@ a { color: var(--accent); }
     display: flex;
     flex-direction: column;
   }
-
+  
+  
   .map-with-sidebar {
     display: contents;
+  }
+
+  .sidebar-column {
+    order: 1;
   }
 
   .search-toolbox {
@@ -195,12 +200,6 @@ a { color: var(--accent); }
   #memory-panel-container {
     order: 4;
   }
-
-  .sidebar-column {
-    order: 1;
-  }
-
- 
 
   .sidebar-column,
   .legend-sidebar,
