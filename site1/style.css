@@ -1,25 +1,25 @@
 :root {
   --accent: #050917;   /* your one colour: change it here only */
-  --text: #1b1f2a;
-  --muted: #5b6477;
+  --text: #191b20;
+  --muted: #c1c6d0;
 }
 body {
-  margin: 0;
-  font-family: 'Times New Roman', Times, serif; /* I changed this */
+  margin: 5px;
+  font-family: 'Optima', sans-serif; /* I changed this */
   font-size: 17px;
   line-height: 1.5;
   color: var(--text);
-  background:#d7ccac
+  background:#eaeae9
 }
 header {
-  text-align: center;
+  text-align: left;
 }
 .story{
-  text-align: center;
+  text-align: left;
   
 }
 .highlight { /* I changed this */
-  background-color: rgb(231, 231, 216);
+  background-color: rgb(186, 186, 149);
   padding: 2px 4px;
   border-radius: 3px;
 }
