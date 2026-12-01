@@ -17,10 +17,10 @@ const LIMIT = Infinity;   // PART 6: all of them
 
 // PART 8: one colour per flow type.
 const resourceTypes = { //Ichanged this
-  'jardin communautaire': { symbol: '🌳', label: 'Community Garden' },
-  'graine': { symbol: '🌼', label: 'Seed' },
-  'graine et outil': { symbol: '🔧', label: 'Seed and Tool' },
-  other: { symbol: '🌱', label: 'Other' }
+  'jardin communautaire': { symbol: '🌳', label: window.t("resourceCommunityGarden") },
+  'graine': { symbol: '🌼', label: window.t("resourceSeed") },
+  'graine et outil': { symbol: '🔧', label: window.t("resourceSeedAndTool") },
+  other: { symbol: '🌱', label: window.t("resourceOther") }
 };
 //I changed this: hexagons fillage with honey
 function colourFor(pct) {
@@ -75,13 +75,14 @@ Promise.all([
   title.textContent = 'Green streets in a very good state';
   streetLegend.append(title);
 
-  title.textContent = window.t("streetLegendTitle"); // Translate the title
+  title.textContent = window.t("streetLegendTitle");
+  // Translate the title
   const rows = [
-    [75, '75% or more'],
-    [50, '50 to 74%'],
-    [25, '25 to 49%'],
-    [1, 'under 25%'],
-    [0, 'none']
+    [75, window.t("pct75")],
+    [50, window.t("pct50")],
+    [25, window.t("pct25")],
+    [1, window.t("under25")],
+    [0, window.t("none")]
   ];
 
   rows.forEach(function ([threshold, label]) {
