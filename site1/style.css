@@ -185,25 +185,22 @@ a { color: var(--accent); }
   }
 
   .search-toolbox {
-    order: 1;
-  }
-
-  #map {
     order: 2;
   }
 
-  #memory-panel-container {
+  #map {
     order: 3;
   }
 
-  .sidebar-column {
+  #memory-panel-container {
     order: 4;
   }
 
-  #status,
-  #street-status{
-    order:5;
+  .sidebar-column {
+    order: 1;
   }
+
+ 
 
   .sidebar-column,
   .legend-sidebar,
