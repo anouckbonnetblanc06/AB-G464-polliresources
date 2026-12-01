@@ -200,6 +200,11 @@ a { color: var(--accent); }
     order: 4;
   }
 
+  #status,
+  #street-status{
+    order:5;
+  }
+
   .sidebar-column,
   .legend-sidebar,
   .legend {
