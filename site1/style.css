@@ -185,19 +185,19 @@ a { color: var(--accent); }
   }
 
   .sidebar-column {
-    order: 1;
+    order: 4;
   }
 
   .search-toolbox {
-    order: 2;
+    order: 1;
   }
 
   #map {
-    order: 3;
+    order: 2;
   }
 
   #memory-panel-container {
-    order: 4;
+    order: 3;
   }
 
   .sidebar-column,
