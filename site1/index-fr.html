@@ -1,0 +1,143 @@
+<!doctype html> 
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bee Supportive</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <main class="story">
+      <h1>🐝 Bee supportive 🐝</h1>
+
+
+      <p>Help us preserve the pollinator community  across Montreal… by planting flowers. </p>
+
+      <p>Before going any further: 
+        Why is this important ? </p>
+      <p class="highlight"> Without pollinators, growing crops, fruits and flowers, which are critical resources on which rely humans and many other species, would be much more difficult that it is now. However, urban expansion and the fragmentation of ecosystems have been threatening our little friends. As of today we are witnessing an alarming
+        decline in animal and vegetal species especially among bees and other pollinators. </p >
+      <ul> 
+        <li><a href="https://montreal.ca/en/articles/pollinator-protection-plan-2022-2027-objective-18681" target="_blank">Not Convinced yet?</a></li>
+      </ul>
+
+
+      <h2>What you can do here ?</h2>
+      <p>Ready to make an impact and embellish your neighborhood with resilient and pollinator-attractive native plants.
+        <details>
+          <summary>Start a quest</summary>
+          <p>
+            <details>
+              <summary>1st Quest:Get Tools and Seeds</summary>
+              <p>- Look for places around you that provide  seeds of native plants and gardening tools for free by (searching the map), you may need to to decipher the (legend) first.
+              </p>
+            </details>
+          </p>
+          <p>
+            <details>
+              <summary>2nd Quest: Make your garden attractive, make your neighbours jealous</summary>
+              <p>- Look for a suitable spot to grow your plants and learn how to care for them using the resources</p>
+              <p>- You do not own a garden ? No worries, search the map and find the closest community gardens. Check their website to see available spots. </p>
+            </details>
+          <p>
+            <details>
+              <summary>3rd Quest: Share and Contribute</summary>
+              <p>-Add a point to the map: Share a new pollinator-friendly area, register a new location where you can find resources  and alert your neighbours when pollinators are threatened.</p>  
+            </details>
+          </p>
+        </details>
+      </p>
+
+      <h3><strong>How to use the map</strong></h3>
+      <p>
+        <details>
+          <summary>Search-Toolbox</summary>
+          <p>Search by borough, zoom and click  your exact position, click one of the three nearest location and  open its  popup. </p>
+        </details>
+      </p>
+      <p>
+        <details>
+          <summary>Map legend</summary>
+          <p>Find the legend next to the map and identify the symbols that correspond to the resouces you are looking for. </p>
+        </details>
+      </p>
+      <p>
+        <details>
+          <summary>Control layers</summary>
+          <p>You will also be able to visualize how suitable a location is by checking the percentage of green streets in very good condition in this area, when clicking on a random hexagon of the hive. The hive is not appearing, find the control layer on top of the map on the right and chose which layers you want to display. Green streets are needed in urban areas, because they facilitate circulation of pollinators between different locations.  </p>
+        </details>
+      </p>
+      <p>
+        <details>
+          <summary>Add a point</summary>
+          <p>Read Quest 3  </p>
+        </details>
+      </p>
+
+      <h4>Not in this iteration</h4>
+      <p>Detailed information on native pollinators and plants present in the boroughsare not available on the map, data is missing. However you can use the links by clicking on Pollinators  </p>
+        
+      </section>
+      <details>
+        <summary>Sources</summary>
+        <ul>
+          <li><a href="https://donnees.montreal.ca/dataset/jardins-communautaires">community gardens</a>, Ville de Montreal, Creative Commons Attribution 4.0 International, accessed : 14/10/26. More informations were added to this dataset. These are the postal codes, and website </li>
+          <li><a href="https://www.donneesquebec.ca/recherche/dataset/vmtl-lieux-culturels">municipal and cultural buildings </a>, Ville de Montreal, Licence Creative Commons 4.0, accessed :14/10/26. Not all the libraries from this datasets are shown on the map</li>
+          <li><a href="https://donnees.montreal.ca/fr/dataset/indicateurs-de-condition-des-ruelles">indicators of street conditions</a>,Ville de Montreal, Attribution (CC-BY 4.0), accessed: 27/08/2026. Shows only datas for green streets (amenagement_vert) </li>
+        </ul>
+        
+<!--I changed this-->
+      </details>
+      <p id="status">Loading...</p>
+      <p id="street-status">Loading green-street data...</p>
+    </main>
+    <div class="map-column">
+      <section class="search-toolbox">
+        <input
+          id="arrondissement-search"
+          type="text"
+          list="arrondissement-options"
+          placeholder="Type or select an arrondissement"
+          autocomplete="off"
+        >
+        <datalist id="arrondissement-options"></datalist>
+        <p id="arrondissement-status" aria-live="polite">
+          Loading arrondissement names...
+        </p>
+        <div id="arrondissement-results"></div>
+      </section>
+      <div class="map-with-sidebar">
+        <div class="sidebar-column">
+          
+          <aside class="legend-sidebar">
+            <summary>Map legend</summary>
+            <div id="street-legend" class="legend"></div>
+            <div id="resource-legend" class="legend"></div>
+            
+          </aside>
+          <aside class="legend-sidebar">
+            <summary>Pollinators</summary>
+            <ul><li><a href="https://www.pollinature.ca/_files/ugd/1399a5_62687378058447729325050d76329a66.pdf">native bees</a> </li>
+            <li><a href="https://davidsuzuki.org/wp-content/uploads/2023/05/DSF-ON-QC-stlawrence-lowlands-plant-list.pdf">native flowers</a> </li>
+            </ul>
+          </aside>
+          
+          
+        </div>
+        
+        <div id="map">
+          
+        </div> 
+        
+      </div>
+      <div id="memory-panel-container"></div>
+      
+    </div>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+  <script src="memory.js"></script> 
+  <script>addMemory (map);</script>
+</html>
