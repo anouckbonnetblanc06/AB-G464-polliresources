@@ -75,6 +75,7 @@ Promise.all([
   title.textContent = 'Green streets in a very good state';
   streetLegend.append(title);
 
+  title.textContent = window.t("streetLegendTitle"); // Translate the title
   const rows = [
     [75, '75% or more'],
     [50, '50 to 74%'],
