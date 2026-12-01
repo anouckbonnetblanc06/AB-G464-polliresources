@@ -184,10 +184,6 @@ a { color: var(--accent); }
     display: contents;
   }
 
-  .sidebar-column {
-    order: 4;
-  }
-
   .search-toolbox {
     order: 1;
   }
@@ -198,6 +194,10 @@ a { color: var(--accent); }
 
   #memory-panel-container {
     order: 3;
+  }
+
+  .sidebar-column {
+    order: 4;
   }
 
   .sidebar-column,
