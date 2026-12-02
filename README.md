@@ -78,6 +78,9 @@ block of codes used:
 |4.edited nearest three neighbours (l.141-159)| In addition to the name, resource type and distance to the point clicked on the map, coordinates from the item are retrieved (l.148). The name of the locations printed in the list becomes button (it allows the user to click on them) (l.150-152). The map zoom to that location when the user click on its name (button) (l.154-156). 
 |5.positionMemoryPanel|make sure that when the screen is narrower than 800 px (a phone screen) the Add feature panel from memory.js the panel (memory-panel-container) declared in index.html is used rather than the one defined in memory.js|memory.js (l.69-83)| 
 |6.function that takes as input districtData|It defines the selected data (selectedDistrictLayer), makes sure it is cleared in the beginning or the variable is empty (l.204-211). Normalize the name of the borough entered in the searh-toolbox, assign it a district (l.213-218) and zoom the borough extent  (l. 234-237) after tracing boundary around the borough (l.222-231).| app.js (l.204-231)|
+|7.popupReminder|shows where the message will appear on the map (at the top) and its coordinates (like the ones from the symbol popup) (l.164-170), the seTimeout function set the time during which the popup will be displayed|l.164-178 (app.js)|Ai gave the lines of codes|
+|8.translation.js| Like suggested by Copilot, I added a new file translation.js where I define and assign a variable to the text to be translated  in french and english in memory.js and app.js. I call the function window.t that translate the text in the appropriate language by checking which language is used on the page and call it in both files so that the text elements there can be translated.| translation.js| Ai help with coding
+
 
 ## New features coded with Github Copilot:
 |1.|map.on and layer.on| When clicking on a map 
