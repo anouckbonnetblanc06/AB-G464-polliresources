@@ -10,7 +10,13 @@ const messages = {
     resourceCommunityGarden: "Community Garden",
     resourceSeed: "Seed",
     resourceSeedAndTool: "Seed and Tool",
-    resourceOther: "Other"
+    resourceOther: "Other",
+    memoryResources:"Resources available here",
+    memorySuitableSpace:"Pollinators are welcome here !",
+    memoryAlert:"Alert !",
+    memoryTitle:"Add a point",
+    downloadPoints:"Download points (GeoJSON)",
+
   },
   fr: {
     mapLegend: "Légende de la carte",
@@ -23,7 +29,12 @@ const messages = {
     resourceCommunityGarden: "Jardin communautaire",
     resourceSeed: "Semence",
     resourceSeedAndTool: "Semences et outils",
-    resourceOther: "Autre"
+    resourceOther: "Autre",
+    memoryResources:"Ressources disponibles ici",
+    memorySuitableSpace:"Les pollinisateurs sont les bienvenus ici !",
+    memoryAlert:"Alerte !",
+    memoryTitle:"Ajouter un point",
+    downloadPoints:"Télécharger les points (GeoJSON)",
   },
   
 };
