@@ -20,9 +20,9 @@
 const MEMORY = {
   // What a reader can add. Colour plus words, never colour alone.
   categories: {
-    resources:    { label: "resources you can find here",       colour: "#d88c3a" },
-    newsuitablespace: { label: "here is a new suitable spots for pollinators",    colour: "#e0bd24" },
-    idea:    { label: "Alert",    colour: "#ee0a0a" }
+    resources:    { label: window.t("memoryResources"),       colour: "#d88c3a" },
+    newsuitablespace: { label: window.t("memorySuitableSpace"),    colour: "#e0bd24" },
+    idea:    { label: window.t("memoryAlert"),    colour: "#ee0a0a" }
   },
   maxNote: 80,                       // numbers of characters
   // Where points may go: south, north, west, east. null means anywhere.
@@ -58,10 +58,10 @@ function addMemory(map) {
       const box = L.DomUtil.create("div", "memory-panel");
       box.style.cssText = "background:#fff;padding:8px 10px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.35);font:14px Arial,sans-serif;max-width:130px";
       box.innerHTML =
-        '<button type="button" data-m="add" style="width:100%;min-height:40px;font-weight:bold;cursor:pointer">Add a point</button>' +
+        '<button type="button" data-m="add" style="width:100%;min-height:40px;font-weight:bold;cursor:pointer">' + window.t("memoryTitle") + '</button>' +
         '<div data-m="status" role="status" style="margin:6px 0">Loading...</div>' +
         '<ul data-m="legend" style="list-style:none;margin:0 0 6px;padding:0"></ul>' +
-        '<button type="button" data-m="export" style="width:100%;cursor:pointer">Download points (GeoJSON)</button>';
+        '<button type="button" data-m="export" style="width:100%;cursor:pointer">' + window.t("downloadPoints") + '</button>';
       L.DomEvent.disableClickPropagation(box);
       return box;
     }
