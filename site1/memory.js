@@ -22,7 +22,7 @@ const MEMORY = {
   categories: {
     resources:    { label: "resources you can find here",       colour: "#d88c3a" },
     newsuitablespace: { label: "here is a new suitable spots for pollinators",    colour: "#e0bd24" },
-    idea:    { label: "Idea or suggestion",    colour: "#ee0a0a" }
+    idea:    { label: "Alert",    colour: "#ee0a0a" }
   },
   maxNote: 80,                       // numbers of characters
   // Where points may go: south, north, west, east. null means anywhere.
