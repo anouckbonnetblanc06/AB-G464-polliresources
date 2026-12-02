@@ -16,6 +16,9 @@ const messages = {
     memoryAlert:"Alert !",
     memoryTitle:"Add a point",
     downloadPoints:"Download points (GeoJSON)",
+    controlLayerTitle:"Green Streets",
+    controlLayerGC:"%streets in very good conditions",
+    controlLayerGS:"greenstreets"
 
   },
   fr: {
@@ -35,6 +38,9 @@ const messages = {
     memoryAlert:"Alerte !",
     memoryTitle:"Ajouter un point",
     downloadPoints:"Télécharger les points (GeoJSON)",
+    controlLayerTitle:"Ruelles vertes",
+    controlLayerGC:"%ruelles en très bon état",
+    controlLayerGS:"ruelles vertes"
   },
   
 };
