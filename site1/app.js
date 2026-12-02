@@ -24,10 +24,10 @@ const resourceTypes = { //Ichanged this
 };
 //I changed this: hexagons fillage with honey
 function colourFor(pct) {
-  if (pct >= 75) return '#ffc125';
-  if (pct >= 50) return '#ffd700';
-  if (pct >= 25) return '#f0e374';
-  if (pct > 0)   return '#ebe49c';
+  if (pct >= 75) return '#ffc61a';
+  if (pct >= 50) return '#ffd34d';
+  if (pct >= 25) return '#ffdf80f9';
+  if (pct > 0)   return '#fff2cc';
   return '#fef0d9';
 }
 
@@ -95,8 +95,8 @@ Promise.all([
 
   // PART 4c: the layer switcher. Write one line here (the handout has it).
   L.control.layers(
-    { 'Streets': streets },
-    { 'Zone containing green streets': gridLayer, 'Green streets in very good state': pipeLayer },
+    { [window.t("controlLayerTitle")]: streets },
+    { [window.t("controlLayerGC")]: gridLayer, [window.t("controlLayerGS")]: pipeLayer },
     { collapsed: true } //closed the map control
   ).addTo(map);
 
