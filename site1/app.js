@@ -183,7 +183,7 @@ function setupArrondissementSearch(features) {
       entry.appendChild(nameButton);
       entry.appendChild(
         document.createTextNode(
-          ' — ' + resource + ' (' + Math.round(item.distance) + ' m away)'
+          ' — ' + resource + ' (' + Math.round(item.distance) + ' m)'
         )
       );
 
