@@ -393,7 +393,7 @@ fetch('../data/polisources.geojson') //must be replaced
           const params = new URLSearchParams({
             latitude: event.latlng.lat,
             longitude: event.latlng.lng,
-            current: 'temperature_2m,relativehumidity_2m'
+            current: 'temperature_2m,relativehumidity_2m' // Add relative humidity to the parameters
         });
           layer.setPopupContent(popupContent + '<br>Loading current temperature and humidity...');//add a loading message to the popup
           fetch('https://api.open-meteo.com/v1/forecast?' + params) //get the temperatures from this link
